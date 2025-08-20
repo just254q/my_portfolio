@@ -114,14 +114,9 @@ const projects = {
   },
 }
 
-interface ProjectPageProps {
-  params: {
-    slug: string
-  }
-}
-
-export default function ProjectPage({ params }: ProjectPageProps) {
-  const project = projects[params.slug as keyof typeof projects]
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const project = projects[slug as keyof typeof projects]
 
   if (!project) {
     notFound()
